@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ambiente y Sustentabilidad</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            color: white;
+        }
+        header {
+            background-color: rgba(0,0,0,0.6);
+            padding: 20px;
+            text-align: center;
+        }
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: #0f2027;
+        }
+        nav a {
+            color: white;
+            padding: 14px 20px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        nav a:hover {
+            background-color: #2c5364;
+            transform: scale(1.1);
+        }
+        section {
+            padding: 40px;
+            display: none;
+            animation: fadeIn 1s;
+        }
+        .active {
+            display: block;
+        }
+        footer {
+            background-color: rgba(0,0,0,0.7);
+            text-align: center;
+            padding: 15px;
+        }
+        button {
+            padding: 10px 15px;
+            border: none;
+            background-color: #2c5364;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #203a43;
+        }
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+        img {
+            width: 300px;
+            border-radius: 10px;
+        }
+    </style>
+    <script>
+        function showSection(id) {
+            const sections = document.querySelectorAll("section");
+            sections.forEach(sec => sec.classList.remove("active"));
+            document.getElementById(id).classList.add("active");
+        }
+
+        function downloadFile() {
+            const element = document.createElement('a');
+            const file = new Blob(["Contenido de Ambiente y Sustentabilidad"], {type: 'text/plain'});
+            element.href = URL.createObjectURL(file);
+            element.download = "Ambiente_Sustentabilidad.txt";
+            document.body.appendChild(element);
+            element.click();
+        }
+    </script>
+</head>
+<body>
+
+<header>
+    <h1>Ambiente y Sustentabilidad</h1>
+    <p>Página educativa sobre las Fases 1 y 2</p>
+</header>
+
+<nav>
+    <a href="#" onclick="showSection('inicio')">Inicio</a>
+    <a href="#" onclick="showSection('fase1')">Fase 1</a>
+    <a href="#" onclick="showSection('fase2')">Fase 2</a>
+    <a href="#" onclick="showSection('recursos')">Recursos</a>
+    <a href="#" onclick="showSection('contacto')">Contacto</a>
+</nav>
+
+<section id="inicio" class="active">
+    <h2>Bienvenida</h2>
+    <p>Esta página presenta información sobre el cuidado del medio ambiente y el desarrollo sustentable.</p>
+    <img src="https://images.unsplash.com/photo-1508780709619-79562169bc64" alt="Naturaleza">
+</section>
+
+<section id="fase1">
+    <h2>Fase 1: Problemas Ambientales</h2>
+    <p>En esta fase analizamos los principales problemas ambientales como la contaminación, deforestación y cambio climático.</p>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/EtW2rrLHs08" frameborder="0" allowfullscreen></iframe>
+</section>
+
+<section id="fase2">
+    <h2>Fase 2: Desarrollo Sustentable</h2>
+    <p>Se proponen soluciones como energías renovables, reciclaje y consumo responsable.</p>
+    <a href="https://www.un.org/sustainabledevelopment/es/" target="_blank">Más información sobre la ONU</a>
+</section>
+
+<section id="recursos">
+    <h2>Recursos</h2>
+    <p><strong>Documento del Equipo 1:</strong> Crisis Hídrica y Gestión Sustentable.</p>
+    <p>Descarga el documento completo relacionado con la problemática ambiental y el estrés hídrico:</p>
+    <a href="Actividad fundamental 5  EQUIPO 1.pdf" download>
+        <button>Descargar Documento en PDF</button>
+    </a>
+    <br><br>
+    <p>También puedes subir un archivo relacionado con el tema:</p>
+    <input type="file">
+</section>
+
+<section id="contacto">
+    <h2>Contacto</h2>
+    <p><strong>Equipo 1 de Ambiente y Sustentabilidad</strong></p>
+    <p>Materia: Ambiente y Sustentabilidad</p>
+    <p>Fecha: 2026</p>
+</section>
+
+<footer>
+    <p>&copy; 2026 Ambiente y Sustentabilidad | Página educativa</p>
+</footer>
+
+</body>
+</html>
+
